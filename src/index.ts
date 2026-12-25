@@ -78,7 +78,7 @@ export function parse(str: string): MediaType {
   let suffix: string | undefined;
 
   const index = subtype.lastIndexOf("+");
-  if (index !== -1) {
+  if (index !== -1 && index < subtype.length - 1) {
     suffix = subtype.slice(index + 1);
     subtype = subtype.slice(0, index);
   }

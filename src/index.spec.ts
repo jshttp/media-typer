@@ -95,6 +95,14 @@ describe("typer.parse", () => {
     expect(type.suffix).toBe("gzip");
   });
 
+  it("should not parse an empty suffix", () => {
+    const type = typer.parse("image/svg+");
+    expect(type.type).toBe("image");
+    expect(type.subtype).toBe("svg+");
+    expect(type.suffix).toBeUndefined();
+    expect(typer.format(type)).toBe("image/svg+");
+  });
+
   invalidTypes.forEach((type) => {
     it(`should throw on invalid media type ${JSON.stringify(type)}`, () => {
       expect(() => typer.parse(type)).toThrow(/Invalid media type/);
