@@ -65,6 +65,18 @@ describe("typer.format", () => {
     const obj = { type: "image", subtype: "svg", suffix: "xml\\" };
     expect(() => typer.format(obj)).toThrow(/Invalid suffix/);
   });
+
+  it("should format a subtype and suffix at the length limit", () => {
+    const subtype = "a".repeat(123);
+    const str = typer.format({ type: "text", subtype, suffix: "xml" });
+    expect(str).toBe(`text/${subtype}+xml`);
+    expect(typer.parse(str)).toEqual({ type: "text", subtype, suffix: "xml" });
+  });
+
+  it("should reject a subtype and suffix over the length limit", () => {
+    const obj = { type: "text", subtype: "a".repeat(124), suffix: "xml" };
+    expect(() => typer.format(obj)).toThrow(/Invalid suffix/);
+  });
 });
 
 describe("typer.parse", () => {

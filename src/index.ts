@@ -54,7 +54,9 @@ export function format(obj: MediaType): string {
   let str = type + "/" + subtype;
 
   if (suffix !== undefined) {
-    if (!typeNameRegExp.test(suffix)) {
+    // The suffix is part of the subtype name, so the combined
+    // "subtype+suffix" must fit the 127 character restricted-name limit.
+    if (!typeNameRegExp.test(suffix) || subtype.length + suffix.length > 126) {
       throw new TypeError(`Invalid suffix: ${suffix}`);
     }
 
